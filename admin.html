@@ -32,10 +32,31 @@
   .admin-topbar{ display:flex; justify-content:space-between; align-items:center; padding:18px 5vw; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--glass-strong); backdrop-filter:blur(16px); z-index:10; }
   .admin-topbar .logo{ font-size:1.2rem; font-weight:800; }
   .export-bar{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+  /* AUTH GATE */
+  #authGate{ min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg); }
+  .auth-box{ width:100%; max-width:380px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:40px; text-align:center; }
+  .auth-box .logo{ font-size:1.6rem; font-weight:800; margin-bottom:6px; }
+  .auth-box p{ color:var(--ink-soft); font-size:.9rem; margin-bottom:24px; }
+  .auth-box input{ width:100%; padding:13px 16px; border-radius:12px; border:1px solid var(--line); background:var(--bg-panel); color:var(--ink); font-size:.95rem; margin-bottom:14px; text-align:center; }
+  .auth-error{ color:#d64545; font-size:.82rem; min-height:18px; margin-top:10px; }
 </style>
 </head>
 <body>
 
+<div id="authGate">
+  <div class="auth-box">
+    <div class="logo"><span style="color:var(--orange)">S</span>ONNO</div>
+    <p>Admin panelə daxil olmaq üçün şifrəni yazın</p>
+    <form id="authForm">
+      <input type="password" id="authInput" placeholder="Şifrə" autofocus>
+      <button type="submit" class="cta" style="width:100%;">Daxil ol</button>
+    </form>
+    <div class="auth-error" id="authError"></div>
+  </div>
+</div>
+
+<div id="adminShell" style="display:none;">
 <div class="admin-topbar">
   <a href="index.html" class="logo"><span style="color:var(--orange)">S</span>ONNO <span style="color:var(--ink-soft);font-weight:500;font-size:.8rem;">/ Admin</span></a>
   <div class="export-bar">
@@ -114,13 +135,14 @@
       <div class="form-grid" style="grid-template-columns:1fr;">
         <p>1. Sol menyudan bölmə seçin (Hero, Haqqımızda, Əlaqə, Məhsullar) və mətnləri/şəkilləri düzəldin.</p>
         <p>2. Redaktəni bitirdikdən sonra yuxarıdakı <b>"⬇ data.js faylını yüklə"</b> düyməsinə basın — kompüterinizə <code>data.js</code> adlı fayl endiriləcək.</p>
-        <p>3. Sayt qovluğunuzu açın → <code>assets</code> qovluğuna daxil olun → köhnə <code>data.js</code> faylını silin, yenisini oraya qoyun (adı eyni qalmalıdır: <code>data.js</code>).</p>
-        <p>4. Bütün <code>sonno_site</code> qovluğunu yenidən ZIP edin (və ya birbaşa qovluğu) və Netlify-dakı saytınızın <b>"Deploys"</b> bölməsinə sürüşdürüb atın.</p>
-        <p>5. 10-15 saniyəyə dəyişikliklər canlı saytda görünəcək.</p>
+        <p>3. GitHub-dakı repozitoriyanıza daxil olun → <code>assets</code> qovluğuna keçin → <code>data.js</code> faylının üstünə klikləyin → qələm (✏️) ikonuna basın.</p>
+        <p>4. Köhnə mətni silib, yeni endirdiyiniz <code>data.js</code> faylının içindəkiləri yapışdırın (faylı mətn redaktoru — Notepad/TextEdit ilə açıb kopyalaya bilərsiniz).</p>
+        <p>5. Aşağıda <b>"Commit changes"</b> düyməsinə basın. Vercel avtomatik 30-60 saniyəyə yeni versiyanı yayımlayacaq.</p>
         <p style="color:var(--orange);font-weight:600;">Qeyd: Səhifəni yeniləmədən (F5) əvvəl mütləq "Yüklə" düyməsinə basın — əks halda etdiyiniz dəyişikliklər itəcək.</p>
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <script src="assets/data.js"></script>
