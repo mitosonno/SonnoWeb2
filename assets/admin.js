@@ -5,6 +5,35 @@
 // yenilənmiş data.js faylını brauzerdən endirir.
 // ============================================================
 
+// ---------- SADƏ ŞİFRƏ QAPISI ----------
+// Qeyd: bu, əsl backend təhlükəsizliyi deyil (sayt kodu hər kəsə açıqdır),
+// sadəcə təsadüfi ziyarətçilərin admin panelə asanlıqla girməsinin qarşısını alır.
+// Şifrəni öz istədiyinizlə dəyişə bilərsiniz:
+const ADMIN_PASSWORD = "sonno2026";
+
+function initAuthGate(){
+  const gate = document.getElementById('authGate');
+  const shell = document.getElementById('adminShell');
+  const unlocked = sessionStorage.getItem('sonno_admin_unlocked') === 'yes';
+  if(unlocked){
+    gate.style.display = 'none';
+    shell.style.display = '';
+    return;
+  }
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = document.getElementById('authInput').value;
+    if(val === ADMIN_PASSWORD){
+      sessionStorage.setItem('sonno_admin_unlocked', 'yes');
+      gate.style.display = 'none';
+      shell.style.display = '';
+      initAdmin();
+    } else {
+      document.getElementById('authError').textContent = 'Şifrə yanlışdır, yenidən cəhd edin.';
+    }
+  });
+}
+
 let currentData = null;
 const CATS = [
   ['divan', 'Divan'], ['kreslo', 'Kreslo'], ['stul', 'Stul'],
@@ -191,5 +220,8 @@ function initTheme(){
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
-  initAdmin();
+  initAuthGate();
+  if(sessionStorage.getItem('sonno_admin_unlocked') === 'yes'){
+    initAdmin();
+  }
 });
