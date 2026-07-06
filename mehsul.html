@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leandra Kreslo — SONNO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo"><span>S</span>ONNO</a>
+  <div class="nav-links">
+    <span class="has-mega" data-mega="megaKolleksiya">Kolleksiya</span>
+    <a href="xidmetler.html">Layihə Xidməti</a>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="magazalar.html">Mağazalar</a>
+    <a href="elaqe.html">Əlaqə</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" title="Dark / Light">◑</button>
+    <a href="hesab.html" class="icon-btn" title="Hesab"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+    <button class="icon-btn" data-open-drawer="wishDrawer" title="Seçilmişlər">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.3 4 1 6 3.5 2-2.5 4-3.8 6-3.5 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+      <span class="icon-badge wish-badge" style="display:none;">0</span>
+    </button>
+    <button class="icon-btn" data-open-drawer="quoteDrawer" title="Sorğu səbəti">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4a2 2 0 002 1.6h8.6a2 2 0 002-1.6L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <span class="icon-badge quote-badge" style="display:none;">0</span>
+    </button>
+    <a href="elaqe.html"><button class="cta">B2B Sifariş</button></a>
+  </div>
+</nav>
+
+<div class="mega-panel" id="megaKolleksiya">
+  <div class="mega-col">
+    <h5>Oturma qrupu</h5>
+    <a href="kolleksiya.html?cat=divan">Divan</a>
+    <a href="kolleksiya.html?cat=kreslo">Kreslo</a>
+    <a href="kolleksiya.html?cat=stul">Stul</a>
+  </div>
+  <div class="mega-col">
+    <h5>Masa və Şkaf</h5>
+    <a href="kolleksiya.html?cat=masa">Masa</a>
+    <a href="kolleksiya.html?cat=skaf">Şkaf</a>
+  </div>
+  <div class="mega-col">
+    <h5>Mətbəx</h5>
+    <a href="kolleksiya.html?cat=metbex">Mətbəx mebeli</a>
+  </div>
+  <div class="mega-col">
+    <h5>Xidmətlər</h5>
+    <a href="xidmetler.html">Layihə dizaynı</a>
+    <a href="magazalar.html">Mağazalarımız</a>
+  </div>
+</div>
+
+<div class="page-hero" style="padding-bottom:0;">
+  <div class="crumbs"><a href="index.html">Ana səhifə</a> / <a href="kolleksiya.html">Kolleksiya</a> / Leandra</div>
+</div>
+
+<section style="padding-top:20px;">
+  <div class="configurator reveal">
+    <div>
+      <div id="configCanvasWrap"><canvas id="configCanvas"></canvas></div>
+      <div class="swatches" id="swatches"></div>
+      <div class="drag-hint" style="position:static;margin-top:10px;text-align:left;">⟲ Sürüşdürüb döndərin · Rəngi dəyişmək üçün nöqtələrə klikləyin</div>
+    </div>
+    <div>
+      <span class="eyebrow">Kreslo</span>
+      <h1 style="font-size:2.2rem;font-weight:700;margin-bottom:14px;">Leandra</h1>
+      <p style="color:var(--ink-soft);line-height:1.6;max-width:440px;">Yumşaq xətləri və premium süngəri ilə Leandra hər interyerə rahatlıq gətirir. Materialları özünüz seçib canlı önizləyin.</p>
+
+      <div class="hero-actions" style="margin-top:30px;">
+        <a href="elaqe.html"><button class="cta">Sorğu göndər</button></a>
+        <button class="btn-ghost">PDF Kataloq</button>
+        <button class="btn-ghost quote-add-btn" data-id="leandra" data-name="Leandra" data-thumb="ph-1" style="border-radius:100px;">Sorğu səbətinə əlavə et</button>
+        <button class="wish-btn" data-id="leandra" data-name="Leandra" data-thumb="ph-1" style="position:static;background:transparent;border:1px solid var(--line);width:auto;height:auto;padding:13px 18px;border-radius:100px;display:flex;gap:8px;align-items:center;">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.3 4 1 6 3.5 2-2.5 4-3.8 6-3.5 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+          Seçilmişlərə əlavə et
+        </button>
+      </div>
+
+      <div class="tabs-wrap" style="margin-top:44px;">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tab-desc">Təsvir</button>
+          <button class="tab-btn" data-tab="tab-mat">Materiallar</button>
+          <button class="tab-btn" data-tab="tab-size">Ölçülər</button>
+        </div>
+        <div class="tab-panel active" id="tab-desc">
+          <p style="color:var(--ink-soft);line-height:1.7;font-size:.95rem;">Leandra, yüksək sıxlıqlı süngər və davamlı karkas üzərində hazırlanıb. Sonno-nun Türkiyə texnologiyası ilə istehsal olunan bu model, uzun müddətli rahatlıq və forma saxlama zəmanəti daşıyır.</p>
+        </div>
+        <div class="tab-panel" id="tab-mat">
+          <div class="spec-row"><span>Karkas</span><span>Bükülmüş masiv ağac</span></div>
+          <div class="spec-row"><span>Süngər</span><span>Yüksək sıxlıqlı, premium</span></div>
+          <div class="spec-row"><span>Üzlük</span><span>Davamlı parça (5 rəng seçimi)</span></div>
+          <div class="spec-row"><span>Ayaq</span><span>Massiv ağac, təbii rəng</span></div>
+        </div>
+        <div class="tab-panel" id="tab-size">
+          <div class="spec-row"><span>En</span><span>50 sm</span></div>
+          <div class="spec-row"><span>Hündürlük</span><span>94 sm</span></div>
+          <div class="spec-row"><span>Dərinlik</span><span>47 sm</span></div>
+          <div class="spec-row"><span>Zəmanət</span><span>500 000 oturuş dəfəsi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head reveal">
+    <span class="eyebrow">Oxşar məhsullar</span>
+    <h2>Bu kolleksiyadan digər modellər</h2>
+  </div>
+  <div class="product-grid">
+    <div class="product-card reveal" data-cat="stul">
+      <button class="wish-btn" data-id="flora" data-name="Flora" data-thumb="ph-2" title="Seçilmişlərə əlavə et"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.3 4 1 6 3.5 2-2.5 4-3.8 6-3.5 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg></button>
+      <a href="mehsul.html"><div class="product-thumb ph-2"></div><div class="product-body"><span class="tag">Stul</span><h3>Flora</h3><p class="price">Bej rəngli</p></div></a>
+      <div style="padding:0 22px 20px;"><button class="quote-add-btn" data-id="flora" data-name="Flora" data-thumb="ph-2">Sorğuya əlavə et</button></div>
+    </div>
+    <div class="product-card reveal" data-cat="divan">
+      <button class="wish-btn" data-id="nova-modul" data-name="Nova Modul" data-thumb="ph-3" title="Seçilmişlərə əlavə et"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.3 4 1 6 3.5 2-2.5 4-3.8 6-3.5 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg></button>
+      <a href="mehsul.html"><div class="product-thumb ph-3"></div><div class="product-body"><span class="tag">Divan</span><h3>Nova Modul</h3><p class="price">3 oturacaqlı</p></div></a>
+      <div style="padding:0 22px 20px;"><button class="quote-add-btn" data-id="nova-modul" data-name="Nova Modul" data-thumb="ph-3">Sorğuya əlavə et</button></div>
+    </div>
+    <div class="product-card reveal" data-cat="kreslo">
+      <button class="wish-btn" data-id="dune" data-name="Dune" data-thumb="ph-1" title="Seçilmişlərə əlavə et"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.3 4 1 6 3.5 2-2.5 4-3.8 6-3.5 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg></button>
+      <a href="mehsul.html"><div class="product-thumb ph-1"></div><div class="product-body"><span class="tag">Kreslo</span><h3>Dune</h3><p class="price">Geniş oturacaq</p></div></a>
+      <div style="padding:0 22px 20px;"><button class="quote-add-btn" data-id="dune" data-name="Dune" data-thumb="ph-1">Sorğuya əlavə et</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter reveal">
+  <div>
+    <h3>Yeniliklərdən xəbərdar olun</h3>
+    <p>Yeni kolleksiyalar və B2B təkliflər barədə ilk siz bilin.</p>
+  </div>
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" placeholder="E-poçt ünvanınız" required>
+    <button class="cta" type="submit">Abunə ol</button>
+  </form>
+</div>
+<p id="newsletterNote" class="form-note" style="text-align:center;margin:-10px 8vw 20px;"></p>
+
+<footer>
+  <div>
+    <div class="f-logo"><span style="color:var(--orange)">S</span>ONNO</div>
+    <div style="max-width:240px;">Sənə rahat gələcək.</div>
+  </div>
+  <div class="f-col">
+    <h5 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:12px;font-weight:700;">Kolleksiya</h5>
+    <a href="kolleksiya.html?cat=divan">Divan</a>
+    <a href="kolleksiya.html?cat=kreslo">Kreslo</a>
+    <a href="kolleksiya.html?cat=masa">Masa</a>
+    <a href="kolleksiya.html?cat=metbex">Mətbəx mebeli</a>
+  </div>
+  <div class="f-col">
+    <h5 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:12px;font-weight:700;">Korporativ</h5>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="xidmetler.html">Layihə Xidməti</a>
+    <a href="magazalar.html">Mağazalar</a>
+    <a href="hesab.html">Hesabım</a>
+    <a href="admin.html" style="color:var(--orange);">⚙ Admin Panel</a>
+  </div>
+  <div class="f-col">
+    <h5 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:12px;font-weight:700;">Əlaqə</h5>
+    <a href="tel:+994993600656" data-contact="phone">+99 499 360 06 56</a>
+    <a href="mailto:info@sonno.az" data-contact="email">info@sonno.az</a>
+    <a href="elaqe.html">Sorğu göndər</a>
+  </div>
+</footer>
+
+
+<div class="drawer-overlay" id="drawerOverlay" data-close-drawer></div>
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head"><h3>Seçilmişlər</h3><button class="drawer-close" data-close-drawer>&times;</button></div>
+  <div id="wishDrawerBody"></div>
+</div>
+<div class="drawer" id="quoteDrawer">
+  <div class="drawer-head"><h3>Sorğu səbəti</h3><button class="drawer-close" data-close-drawer>&times;</button></div>
+  <div id="quoteDrawerBody"></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+<script>initProductViewer('configCanvas', 'swatches');</script>
+</body>
+</html>

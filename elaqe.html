@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Əlaqə — SONNO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo"><span>S</span>ONNO</a>
+  <div class="nav-links">
+    <span class="has-mega" data-mega="megaKolleksiya">Kolleksiya</span>
+    <a href="xidmetler.html">Layihə Xidməti</a>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="magazalar.html">Mağazalar</a>
+    <a href="elaqe.html" class="active">Əlaqə</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" title="Dark / Light">◑</button>
+    <a href="hesab.html" class="icon-btn" title="Hesab"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+    <button class="icon-btn" data-open-drawer="wishDrawer" title="Seçilmişlər">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.3 4 1 6 3.5 2-2.5 4-3.8 6-3.5 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
+      <span class="icon-badge wish-badge" style="display:none;">0</span>
+    </button>
+    <button class="icon-btn" data-open-drawer="quoteDrawer" title="Sorğu səbəti">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4a2 2 0 002 1.6h8.6a2 2 0 002-1.6L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+      <span class="icon-badge quote-badge" style="display:none;">0</span>
+    </button>
+    <a href="elaqe.html"><button class="cta">B2B Sifariş</button></a>
+  </div>
+</nav>
+
+<div class="mega-panel" id="megaKolleksiya">
+  <div class="mega-col">
+    <h5>Oturma qrupu</h5>
+    <a href="kolleksiya.html?cat=divan">Divan</a>
+    <a href="kolleksiya.html?cat=kreslo">Kreslo</a>
+    <a href="kolleksiya.html?cat=stul">Stul</a>
+  </div>
+  <div class="mega-col">
+    <h5>Masa və Şkaf</h5>
+    <a href="kolleksiya.html?cat=masa">Masa</a>
+    <a href="kolleksiya.html?cat=skaf">Şkaf</a>
+  </div>
+  <div class="mega-col">
+    <h5>Mətbəx</h5>
+    <a href="kolleksiya.html?cat=metbex">Mətbəx mebeli</a>
+  </div>
+  <div class="mega-col">
+    <h5>Xidmətlər</h5>
+    <a href="xidmetler.html">Layihə dizaynı</a>
+    <a href="magazalar.html">Mağazalarımız</a>
+  </div>
+</div>
+
+<div class="page-hero">
+  <div class="crumbs"><a href="index.html">Ana səhifə</a> / Əlaqə</div>
+  <h1>Layihənizi birlikdə quraq</h1>
+  <p>B2B əməkdaşlıq, topdan sifariş və fərdi layihə sorğuları üçün aşağıdakı formu doldurun — 24 saat ərzində geri dönüş edirik.</p>
+</div>
+
+<section style="padding-top:10px;">
+  <div class="configurator reveal" style="grid-template-columns:1.3fr 1fr;">
+    <div>
+      <form id="contactForm">
+        <div class="form-grid">
+          <div class="field"><label>Ad Soyad *</label><input type="text" required placeholder="Adınız Soyadınız"></div>
+          <div class="field"><label>Şirkət</label><input type="text" placeholder="Şirkət adı"></div>
+          <div class="field"><label>E-poçt *</label><input type="email" required placeholder="email@sirket.az"></div>
+          <div class="field"><label>Telefon</label><input type="tel" placeholder="+994 ..."></div>
+          <div class="field full">
+            <label>Maraqlandığınız sahə</label>
+            <select>
+              <option>Otel layihəsi</option>
+              <option>Restoran layihəsi</option>
+              <option>Ofis layihəsi</option>
+              <option>Yaşayış kompleksi</option>
+              <option>Digər</option>
+            </select>
+          </div>
+          <div class="field full"><label>Mesaj</label><textarea rows="5" placeholder="Layihəniz haqqında qısa məlumat..."></textarea></div>
+        </div>
+        <button type="submit" class="cta" style="margin-top:22px;">Sorğunu göndər</button>
+        <p class="form-note" id="formNote">Bu, demo formdur. Real saytda göndəriş backend/e-poçt inteqrasiyası ilə işləyəcək.</p>
+      </form>
+    </div>
+    <div>
+      <div class="config-feature"><div class="dot"></div><p><b style="color:var(--ink)">Ünvan:</b><br><span data-contact="address">Rəşid Behbudov 77A, Bakı, Azərbaycan</span></p></div>
+      <div class="config-feature"><div class="dot"></div><p><b style="color:var(--ink)">Telefon:</b><br><a href="tel:+994993600656" data-contact="phone">+99 499 360 06 56</a></p></div>
+      <div class="config-feature"><div class="dot"></div><p><b style="color:var(--ink)">E-poçt:</b><br><a href="mailto:info@sonno.az" data-contact="email">info@sonno.az</a></p></div>
+      <div class="config-feature"><div class="dot"></div><p><b style="color:var(--ink)">Veb:</b><br><a href="https://sonno.az" data-contact="web">www.sonno.az</a></p></div>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter reveal">
+  <div>
+    <h3>Yeniliklərdən xəbərdar olun</h3>
+    <p>Yeni kolleksiyalar və B2B təkliflər barədə ilk siz bilin.</p>
+  </div>
+  <form class="newsletter-form" id="newsletterForm">
+    <input type="email" placeholder="E-poçt ünvanınız" required>
+    <button class="cta" type="submit">Abunə ol</button>
+  </form>
+</div>
+<p id="newsletterNote" class="form-note" style="text-align:center;margin:-10px 8vw 20px;"></p>
+
+<footer>
+  <div>
+    <div class="f-logo"><span style="color:var(--orange)">S</span>ONNO</div>
+    <div style="max-width:240px;">Sənə rahat gələcək.</div>
+  </div>
+  <div class="f-col">
+    <h5 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:12px;font-weight:700;">Kolleksiya</h5>
+    <a href="kolleksiya.html?cat=divan">Divan</a>
+    <a href="kolleksiya.html?cat=kreslo">Kreslo</a>
+    <a href="kolleksiya.html?cat=masa">Masa</a>
+    <a href="kolleksiya.html?cat=metbex">Mətbəx mebeli</a>
+  </div>
+  <div class="f-col">
+    <h5 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:12px;font-weight:700;">Korporativ</h5>
+    <a href="haqqimizda.html">Haqqımızda</a>
+    <a href="xidmetler.html">Layihə Xidməti</a>
+    <a href="magazalar.html">Mağazalar</a>
+    <a href="hesab.html">Hesabım</a>
+    <a href="admin.html" style="color:var(--orange);">⚙ Admin Panel</a>
+  </div>
+  <div class="f-col">
+    <h5 style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);margin-bottom:12px;font-weight:700;">Əlaqə</h5>
+    <a href="tel:+994993600656" data-contact="phone">+99 499 360 06 56</a>
+    <a href="mailto:info@sonno.az" data-contact="email">info@sonno.az</a>
+    <a href="elaqe.html">Sorğu göndər</a>
+  </div>
+</footer>
+
+
+<div class="drawer-overlay" id="drawerOverlay" data-close-drawer></div>
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head"><h3>Seçilmişlər</h3><button class="drawer-close" data-close-drawer>&times;</button></div>
+  <div id="wishDrawerBody"></div>
+</div>
+<div class="drawer" id="quoteDrawer">
+  <div class="drawer-head"><h3>Sorğu səbəti</h3><button class="drawer-close" data-close-drawer>&times;</button></div>
+  <div id="quoteDrawerBody"></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

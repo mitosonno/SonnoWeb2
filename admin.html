@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — SONNO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .admin-shell{ display:grid; grid-template-columns:220px 1fr; min-height:100vh; }
+  @media(max-width:800px){ .admin-shell{ grid-template-columns:1fr; } }
+  .admin-sidebar{ background:var(--bg-panel); border-right:1px solid var(--line); padding:28px 18px; position:sticky; top:0; height:100vh; }
+  @media(max-width:800px){ .admin-sidebar{ position:static; height:auto; border-right:none; border-bottom:1px solid var(--line); display:flex; overflow-x:auto; gap:6px; } }
+  .admin-nav-btn{
+    display:block; width:100%; text-align:left; padding:12px 14px; border-radius:10px; border:none; background:none;
+    color:var(--ink-soft); font-weight:600; font-size:.92rem; cursor:pointer; margin-bottom:4px; white-space:nowrap;
+  }
+  .admin-nav-btn:hover{ background:var(--glass); color:var(--ink); }
+  .admin-nav-btn.active{ background:var(--orange); color:#171008; }
+  .admin-main{ padding:40px 5vw; max-width:900px; }
+  .admin-section{ display:none; }
+  .admin-section.active{ display:block; }
+  .admin-section h2{ font-size:1.6rem; font-weight:700; margin-bottom:8px; }
+  .admin-section > p.hint{ color:var(--ink-soft); font-size:.9rem; margin-bottom:30px; }
+  .admin-product{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:18px; }
+  .admin-product-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .admin-product-head h4{ font-size:1rem; font-weight:700; }
+  .admin-remove-product{ background:none; border:1px solid var(--line); border-radius:8px; padding:6px 12px; color:var(--ink-soft); cursor:pointer; font-size:.8rem; }
+  .admin-remove-product:hover{ border-color:#d64545; color:#d64545; }
+  .admin-thumb-preview{ width:70px; height:70px; border-radius:12px; margin-top:10px; background-color:var(--line); }
+  .admin-topbar{ display:flex; justify-content:space-between; align-items:center; padding:18px 5vw; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--glass-strong); backdrop-filter:blur(16px); z-index:10; }
+  .admin-topbar .logo{ font-size:1.2rem; font-weight:800; }
+  .export-bar{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+  <a href="index.html" class="logo"><span style="color:var(--orange)">S</span>ONNO <span style="color:var(--ink-soft);font-weight:500;font-size:.8rem;">/ Admin</span></a>
+  <div class="export-bar">
+    <button class="theme-btn" id="themeBtn" title="Dark / Light">◑</button>
+    <button class="btn-ghost" id="resetBtn">Sıfırla</button>
+    <button class="cta" id="exportBtn">⬇ data.js faylını yüklə</button>
+  </div>
+</div>
+
+<div class="admin-shell">
+  <div class="admin-sidebar">
+    <button class="admin-nav-btn active" data-section="sec-hero">Ana səhifə (Hero)</button>
+    <button class="admin-nav-btn" data-section="sec-about">Haqqımızda</button>
+    <button class="admin-nav-btn" data-section="sec-contact">Əlaqə</button>
+    <button class="admin-nav-btn" data-section="sec-products">Məhsullar</button>
+    <button class="admin-nav-btn" data-section="sec-help">Necə istifadə edim?</button>
+  </div>
+
+  <div class="admin-main">
+    <p id="exportNote" class="form-note" style="margin-bottom:24px;"></p>
+
+    <div class="admin-section active" id="sec-hero">
+      <h2>Ana səhifə — Hero bölməsi</h2>
+      <p class="hint">Saytın ilk açılan hissəsindəki mətnlər.</p>
+      <div class="form-grid">
+        <div class="field full"><label>Kiçik yazı (eyebrow)</label><input data-path="hero.kicker"></div>
+        <div class="field"><label>Başlıq — 1-ci hissə</label><input data-path="hero.titlePart1"></div>
+        <div class="field"><label>Başlıq — vurğulu söz</label><input data-path="hero.titleEm"></div>
+        <div class="field full"><label>Başlıq — 2-ci hissə</label><input data-path="hero.titlePart2"></div>
+        <div class="field full"><label>Alt mətn</label><textarea rows="3" data-path="hero.lead"></textarea></div>
+        <div class="field"><label>Statistika 1 — rəqəm</label><input data-path="hero.stat1.value"></div>
+        <div class="field"><label>Statistika 1 — izah</label><input data-path="hero.stat1.label"></div>
+        <div class="field"><label>Statistika 2 — rəqəm</label><input data-path="hero.stat2.value"></div>
+        <div class="field"><label>Statistika 2 — izah</label><input data-path="hero.stat2.label"></div>
+        <div class="field"><label>Statistika 3 — rəqəm</label><input data-path="hero.stat3.value"></div>
+        <div class="field"><label>Statistika 3 — izah</label><input data-path="hero.stat3.label"></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="sec-about">
+      <h2>Haqqımızda səhifəsi</h2>
+      <p class="hint">Şirkət haqqında mətn və statistikalar.</p>
+      <div class="form-grid">
+        <div class="field full"><label>Başlıq</label><input data-path="about.title"></div>
+        <div class="field full"><label>Şirkət haqqında mətn</label><textarea rows="4" data-path="about.text"></textarea></div>
+        <div class="field"><label>Statistika 1 — rəqəm</label><input data-path="about.stat1.value"></div>
+        <div class="field"><label>Statistika 1 — izah</label><input data-path="about.stat1.label"></div>
+        <div class="field"><label>Statistika 2 — rəqəm</label><input data-path="about.stat2.value"></div>
+        <div class="field"><label>Statistika 2 — izah</label><input data-path="about.stat2.label"></div>
+        <div class="field"><label>Statistika 3 — rəqəm</label><input data-path="about.stat3.value"></div>
+        <div class="field"><label>Statistika 3 — izah</label><input data-path="about.stat3.label"></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="sec-contact">
+      <h2>Əlaqə məlumatları</h2>
+      <p class="hint">Bu məlumatlar bütün səhifələrin footer-ində və Əlaqə səhifəsində avtomatik görünür.</p>
+      <div class="form-grid">
+        <div class="field full"><label>Ünvan</label><input data-path="contact.address"></div>
+        <div class="field"><label>Telefon (göstərilən)</label><input data-path="contact.phone"></div>
+        <div class="field"><label>Telefon (link üçün, + işarəsiz)</label><input data-path="contact.phoneHref"></div>
+        <div class="field"><label>E-poçt</label><input data-path="contact.email"></div>
+        <div class="field"><label>Veb sayt</label><input data-path="contact.web"></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="sec-products">
+      <h2>Məhsullar</h2>
+      <p class="hint">Kolleksiya səhifəsindəki bütün məhsullar. Silin, redaktə edin və ya yeni əlavə edin.</p>
+      <div id="productsList"></div>
+      <button class="cta" id="addProductBtn" type="button">+ Yeni məhsul əlavə et</button>
+    </div>
+
+    <div class="admin-section" id="sec-help">
+      <h2>Necə istifadə edim?</h2>
+      <div class="form-grid" style="grid-template-columns:1fr;">
+        <p>1. Sol menyudan bölmə seçin (Hero, Haqqımızda, Əlaqə, Məhsullar) və mətnləri/şəkilləri düzəldin.</p>
+        <p>2. Redaktəni bitirdikdən sonra yuxarıdakı <b>"⬇ data.js faylını yüklə"</b> düyməsinə basın — kompüterinizə <code>data.js</code> adlı fayl endiriləcək.</p>
+        <p>3. Sayt qovluğunuzu açın → <code>assets</code> qovluğuna daxil olun → köhnə <code>data.js</code> faylını silin, yenisini oraya qoyun (adı eyni qalmalıdır: <code>data.js</code>).</p>
+        <p>4. Bütün <code>sonno_site</code> qovluğunu yenidən ZIP edin (və ya birbaşa qovluğu) və Netlify-dakı saytınızın <b>"Deploys"</b> bölməsinə sürüşdürüb atın.</p>
+        <p>5. 10-15 saniyəyə dəyişikliklər canlı saytda görünəcək.</p>
+        <p style="color:var(--orange);font-weight:600;">Qeyd: Səhifəni yeniləmədən (F5) əvvəl mütləq "Yüklə" düyməsinə basın — əks halda etdiyiniz dəyişikliklər itəcək.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
